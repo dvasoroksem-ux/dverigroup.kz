@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контакты — DVERI GROUP</title>
+<meta name="description" content="Межкомнатные двери российского производства в Астане и Алматы. Полотна от 23 500 ₸, комплекты, рассрочка на 12 и 24 месяца.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contacts">
+<main>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Контакты</div><h1>Контакты</h1><p>Филиалы в Астане и Алматы. Звоните, пишите в WhatsApp или приезжайте.</p></div></section>
+<section class="band"><div class="wrap"><div class="branches" id="branches"></div></div></section>
+<section class="band alt"><div class="wrap formgrid">
+  <div><h2>Обратный звонок</h2><p class="lead">Оставьте номер — перезвоним и ответим на вопросы.</p></div>
+  <div class="fcard"><form data-lead="Обратный звонок" novalidate>
+  <div class="row2"><label>Имя<input name="name" autocomplete="name" placeholder="Например, Айгерим" required></label>
+  <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label></div>
+  <div class="row2"><label>Город<select name="city" data-citysel><option value="astana">Астана</option><option value="almaty">Алматы</option></select></label>
+  <label>Количество дверей<input name="qty" type="number" min="1" max="200" inputmode="numeric" placeholder="Например, 5"></label></div>
+  <label>Что вас интересует<select name="topic"><option>Расчёт стоимости</option><option>Рассрочка Kaspi на 12 / 24 месяца</option><option>Подбор модели</option><option>Наличие на складе</option></select></label>
+  <label>Комментарий<textarea name="comment" placeholder="Модель, цвет, высота проёма, район"></textarea></label>
+  <div class="err" data-err></div>
+  <button class="btn" type="submit">Перезвоните мне</button>
+  <p class="agree">Заявка уходит менеджеру выбранного филиала в WhatsApp.</p>
+</form></div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

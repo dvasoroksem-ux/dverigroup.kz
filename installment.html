@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рассрочка 0-0-12 и 0-0-24 — DVERI GROUP</title>
+<meta name="description" content="Межкомнатные двери российского производства в Астане и Алматы. Полотна от 23 500 ₸, комплекты, рассрочка на 12 и 24 месяца.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="installment">
+<main>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Рассрочка</div><h1>Рассрочка Kaspi на 12 или 24 месяца</h1><p>Двери в рассрочку через Kaspi.kz: к стоимости добавляется 16%, сумма делится на равные ежемесячные платежи.</p></div></section>
+<section class="band inst"><div class="wrap">
+  <div><h2>Посчитайте платёж</h2><p>Выберите сумму покупки и срок. К сумме добавляется 16%, итог делится на равные платежи.</p></div>
+  <div class="calc">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:17px">Калькулятор рассрочки</b><span class="kaspi" data-kaspi>Рассрочка <b>Kaspi.kz</b></span></div>
+    <label for="sum">Сумма покупки: <b id="sumv" style="color:#fff"></b></label>
+    <input type="range" id="sum" min="30000" max="1500000" step="5000" value="300000">
+    <div class="months" role="group" aria-label="Срок"><button class="chip" data-m="12" aria-pressed="true">12 месяцев</button><button class="chip" data-m="24" aria-pressed="false">24 месяца</button></div>
+    <div class="res" style="border:0;padding:0;font-size:15px;color:#c9d3ee"><span>Сумма с учётом <span data-instpct>16%</span></span><span id="sumt" style="color:#fff;font-weight:700;white-space:nowrap"></span></div>
+    <div class="res"><span>Платёж в месяц</span><b id="pay"></b></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Как оформить</h2>
+  <div class="steps" style="margin-top:18px">
+    <div><b>1. Выберите двери</b><p>В каталоге или вместе с менеджером.</p></div>
+    <div><b>2. Оставьте заявку</b><p>Укажите в заявке рассрочку на 12 или 24 месяца.</p></div>
+    <div><b>3. Оформление в Kaspi</b><p>Менеджер поможет оформить рассрочку через Kaspi.kz.</p></div>
+    <div><b>4. Получите двери</b><p>Платите равными ежемесячными частями.</p></div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap formgrid">
+  <div><h2>Заявка на рассрочку</h2><p class="lead">Оставьте контакты — менеджер перезвонит и поможет с оформлением.</p></div>
+  <div class="fcard"><form data-lead="Заявка на рассрочку" novalidate>
+  <div class="row2"><label>Имя<input name="name" autocomplete="name" placeholder="Например, Айгерим" required></label>
+  <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __" required></label></div>
+  <div class="row2"><label>Город<select name="city" data-citysel><option value="astana">Астана</option><option value="almaty">Алматы</option></select></label>
+  <label>Количество дверей<input name="qty" type="number" min="1" max="200" inputmode="numeric" placeholder="Например, 5"></label></div>
+  <label>Что вас интересует<select name="topic"><option>Рассрочка Kaspi на 12 / 24 месяца</option><option>Расчёт стоимости</option><option>Подбор модели</option><option>Наличие на складе</option></select></label>
+  <label>Комментарий<textarea name="comment" placeholder="Модель, цвет, высота проёма, район"></textarea></label>
+  <div class="err" data-err></div>
+  <button class="btn" type="submit">Получить расчёт</button>
+  <p class="agree">Заявка уходит менеджеру выбранного филиала в WhatsApp.</p>
+</form></div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

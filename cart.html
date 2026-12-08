@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявка — DVERI GROUP</title>
+<meta name="description" content="Межкомнатные двери российского производства в Астане и Алматы. Полотна от 23 500 ₸, комплекты, рассрочка на 12 и 24 месяца.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="cart">
+<main>
+<section class="phead"><div class="wrap"><div class="crumbs"><a href="index.html">Главная</a> / Заявка</div><h1>Ваша заявка</h1><p>Проверьте модели и количество, оставьте контакты — заявка уйдёт менеджеру в WhatsApp.</p></div></section>
+<section class="band"><div class="wrap cartgrid">
+  <div id="cartList"></div>
+  <div class="fcard"><form id="cartForm" novalidate>
+    <label>Имя<input name="name" autocomplete="name" required placeholder="Ваше имя"></label>
+    <label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 7__ ___ __ __"></label>
+    <label>Город<select name="city" data-citysel><option value="astana">Астана</option><option value="almaty">Алматы</option></select></label>
+    <label>Оплата<select name="pay"><option>Не решил(а)</option><option>Сразу</option><option>Рассрочка Kaspi на 12 месяцев</option><option>Рассрочка Kaspi на 24 месяца</option></select></label>
+    <label>Комментарий<textarea name="comment" placeholder="Доставка, замер, вопрос по наличию…"></textarea></label>
+    <div class="err" data-err></div>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p class="agree">Заявка откроется в WhatsApp выбранного филиала — останется нажать «Отправить».</p>
+  </form></div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
