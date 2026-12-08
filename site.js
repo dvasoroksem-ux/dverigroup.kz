@@ -63,7 +63,7 @@ function setCity(c){
 $$("[data-city]").forEach(b=>b.addEventListener("click",()=>setCity(b.dataset.city)));
 
 // ---------- cart ----------
-const toast = t => { $("#toastT").textContent=t; const el=$("#toast"); el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),3200); };
+const toast = (t,link=true) => { $("#toastT").textContent=t; const el=$("#toast"); $("a",el).hidden=!link; el.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),3200); };
 function saveCart(){store.set("dg_cart",cart); $("#cnt").textContent=cart.length?cart.reduce((s,i)=>s+i.q,0):"";}
 function addToCart(id,vi,mode,q){
   const ex=cart.find(i=>i.id===id&&i.vi===vi&&i.mode===mode);
@@ -93,28 +93,48 @@ const card = p => `
 // ---------- dialog & leads ----------
 const dlg=$("#dlg");
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]")) dlg.close();});
-let leadText="";
 // Заявка: 1) уходит в Google Таблицу (если указан SHEETS_URL), 2) сразу открывается WhatsApp филиала с готовым текстом
-function sendToSheet(rec){
+async function sendToSheet(rec){
   const url=window.SHEETS_URL; if(!url) return false;
-  const body=JSON.stringify(rec);
-  try{ if(navigator.sendBeacon && navigator.sendBeacon(url,new Blob([body],{type:"text/plain;charset=utf-8"}))) return true; }catch{}
-  try{ fetch(url,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body}); return true; }catch{ return false; }
+  const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),12000);
+  try{
+    await fetch(url,{method:"POST",mode:"no-cors",credentials:"omit",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec),signal:ctl.signal});
+    return true;
+  }catch{ return false; } finally{ clearTimeout(t); }
 }
-function submitLead(r){
-  const saved=sendToSheet(r.rec);
-  leadText=r.text; const url="https://wa.me/"+r.C.wa+"?text="+encodeURIComponent(r.text);
-  let opened=null; try{ opened=window.open(url,"_blank"); if(opened) opened.opener=null; }catch{}
-  return `<div class="done" style="display:grid;gap:12px"><h3>Заявка принята</h3>
-    <p style="margin:0">${saved?"Мы получили вашу заявку. ":""}Сейчас откроется WhatsApp филиала ${esc(r.C.name)} с готовым сообщением — нажмите «Отправить», и менеджер ответит вам в чате.</p>
-    <a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener">${opened?"Открыть WhatsApp ещё раз":"Отправить в WhatsApp"}</a>
-    <button class="btn line" data-copy>Скопировать текст заявки</button>
-    <p class="note" style="margin:0">Или позвоните: <a href="tel:+${esc(r.C.wa)}">${esc(r.C.phone)}</a></p></div>`;
+function resultHtml(r,ok){
+  const url="https://wa.me/"+r.C.wa+"?text="+encodeURIComponent(r.text);
+  const wa=`<a class="btn wa" href="${esc(url)}" target="_blank" rel="noopener" data-close-after>Перейти в WhatsApp с готовым текстом</a>`;
+  return ok
+   ? `<div class="done" style="display:grid;gap:12px"><h3>Заявка успешно отправлена</h3>
+      <p style="margin:0">Спасибо, ${esc(r.rec.name)}! Менеджер филиала ${esc(r.C.name)} свяжется с вами по номеру ${esc(r.rec.phone)}.</p>
+      <p class="note" style="margin:0">Хотите ответ быстрее? Можно сразу написать нам в WhatsApp — текст заявки уже готов.</p>
+      ${wa}<button class="btn line" data-close>Закрыть</button></div>`
+   : `<div class="done" style="display:grid;gap:12px"><h3 style="color:#d23c3c">Не удалось отправить заявку</h3>
+      <p style="margin:0">Похоже, пропал интернет. Отправьте заявку в WhatsApp — текст уже готов, или позвоните: <a href="tel:+${esc(r.C.wa)}">${esc(r.C.phone)}</a>.</p>
+      ${wa}<button class="btn line" data-close>Попробовать ещё раз</button></div>`;
 }
-document.addEventListener("click",async e=>{
-  const c=e.target.closest("[data-copy]"); if(!c) return;
-  try{await navigator.clipboard.writeText(leadText);c.textContent="Скопировано";}catch{c.textContent="Не удалось скопировать";}
+const okBlock = r => `<div class="okmsg" role="status"><h3>Заявка успешно отправлена</h3><p>Менеджер филиала ${esc(r.C.name)} свяжется с вами по номеру ${esc(r.rec.phone)} в ближайшее время.</p><button class="btn line" type="button" data-again>Отправить ещё одну заявку</button></div>`;
+// Сначала заявка уходит в Google Таблицу, затем клиент сам выбирает: WhatsApp или «Закрыть»
+async function processLead(form,r,inDialog){
+  const btn=$("[type=submit]",form), label=btn.textContent;
+  btn.disabled=true; btn.textContent="Отправляем…";
+  const ok=await sendToSheet(r.rec);
+  btn.disabled=false; btn.textContent=label;
+  if(ok && !inDialog){
+    form.reset(); $$("[data-citysel]",form).forEach(s=>s.value=city);
+    form.hidden=true; form.insertAdjacentHTML("afterend",okBlock(r));
+  }
+  $("#dlgBody").innerHTML=resultHtml(r,ok);
+  if(!dlg.open) dlg.showModal();
+  if(ok && inDialog) dlg.addEventListener("close",()=>toast("Заявка успешно отправлена",false),{once:true});
+  return ok;
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-again]"); if(!a) return;
+  const box=a.closest(".okmsg"), f=box.previousElementSibling; box.remove(); if(f){ f.hidden=false; $("input[name=name]",f)?.focus(); }
 });
+dlg.addEventListener("click",e=>{ if(e.target.closest("[data-close-after]")) setTimeout(()=>dlg.close(),300); });
 function readLead(form,title,extra){
   const d=Object.fromEntries(new FormData(form)); const err=$("[data-err]",form);
   if(String(d.website||"").trim()) return null; // защита от спам-ботов
@@ -134,7 +154,7 @@ function readLead(form,title,extra){
 }
 $$("form[data-lead]").forEach(f=>f.addEventListener("submit",e=>{
   e.preventDefault(); const r=readLead(f,f.dataset.lead); if(!r) return;
-  $("#dlgBody").innerHTML=submitLead(r); dlg.showModal(); f.reset(); $$("[data-citysel]",f).forEach(s=>s.value=city);
+  processLead(f,r,false);
 }));
 $$("[data-leadbtn]").forEach(b=>b.addEventListener("click",()=>{
   const t=b.dataset.leadbtn;
@@ -143,7 +163,7 @@ $$("[data-leadbtn]").forEach(b=>b.addEventListener("click",()=>{
    <label>Компания или студия<input name="company"></label><label>Город<select name="city" data-citysel><option value="astana">Астана</option><option value="almaty">Алматы</option></select></label>
    <label>Комментарий<textarea name="comment"></textarea></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="err" data-err></div><button class="btn" type="submit">Отправить</button></form>`;
   $("#dlgBody [data-citysel]").value=city; dlg.showModal();
-  $("#popForm").addEventListener("submit",ev=>{ev.preventDefault();const r=readLead(ev.target,t);if(r) $("#dlgBody").innerHTML=submitLead(r);});
+  $("#popForm").addEventListener("submit",ev=>{ev.preventDefault();const r=readLead(ev.target,t);if(r) processLead(ev.target,r,true);});
 }));
 
 // ---------- installment calc ----------
@@ -248,7 +268,7 @@ if (page==="cart") {
     e.preventDefault();
     const r=readLead(e.target,"Заявка из корзины",()=>{const it=cart.map((i,n)=>{const {p,v,price}=line(i);return `${n+1}. ${p.n}, ${v[0]}, ${i.mode==="kit"?"комплект":"полотно"} × ${i.q} = ${tg(price*i.q)}`});return it.length?["Товары:",...it,"Итого: "+tg(cartTotal())]:[];});
     if(!r) return;
-    $("#dlgBody").innerHTML=submitLead(r); dlg.showModal(); cart=[]; saveCart(); drawCart();
+    processLead(e.target,r,false).then(ok=>{ if(ok){ cart=[]; saveCart(); drawCart(); } });
   });
   drawCart();
 }
