@@ -185,7 +185,9 @@ dialog::backdrop{background:rgba(5,10,30,.6)}
 .dlg{padding:26px;display:grid;gap:12px}
 .done h3{color:var(--ok);font-size:22px}
 .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:26px;cursor:pointer;line-height:1}
-.waf{position:fixed;right:18px;bottom:18px;z-index:15;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.floats{position:fixed;right:18px;bottom:18px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.igf{background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);border:1.5px solid #2e4790}.igf:hover{background:#132457}
+.waf{width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .waf svg{width:32px;height:32px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:10px 12px 10px 18px;border-radius:12px;font-weight:700;z-index:30;transition:transform .3s,visibility .3s;visibility:hidden;display:flex;gap:14px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.on{transform:translate(-50%,0);visibility:visible}
@@ -199,3 +201,9 @@ dialog::backdrop{background:rgba(5,10,30,.6)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .kaspi{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#0c1533;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}.kaspi b{font-weight:800}.kaspi img{height:26px;width:auto;display:block}
+.igbtn{color:#fff!important;box-shadow:inset 0 0 0 2px #2e4790!important;padding:0 16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:1440px){.igbtn{display:none}}
+.okmsg{display:grid;gap:10px;padding:clamp(18px,3vw,26px);border-radius:14px;background:color-mix(in srgb,var(--ok) 10%,transparent);border:1.5px solid var(--ok)}.okmsg h3{color:var(--ok);font-size:21px}.okmsg p{margin:0}.okmsg .btn{justify-self:start}
+.btn:disabled{opacity:.6;cursor:progress}
+[hidden]{display:none!important}
