@@ -3,6 +3,9 @@
 window.INSTALLMENT_MARKUP = 0.16;
 // Логотип Kaspi: положите официальный файл в img/ и впишите путь, например "img/kaspi.png"
 window.KASPI_LOGO = "";
+// Ссылка на Google Apps Script (веб-приложение), куда падают заявки в Google Таблицу.
+// Вставьте сюда адрес вида https://script.google.com/macros/s/…/exec — инструкция в файле google-sheets/ИНСТРУКЦИЯ.txt
+window.SHEETS_URL = "https://script.google.com/macros/s/AKfycbwBN8zoUvrJwEktkeAmJtCKy99F-w9PDJwXgy7XsIwJCayk3k-dmB1iY57QbA4VsYyy2Q/exec";
 
 // Телефоны и адреса филиалов
 window.CITIES = {
